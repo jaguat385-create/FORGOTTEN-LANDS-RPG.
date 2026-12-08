@@ -43,11 +43,10 @@ public class BackpackMenu extends AbstractContainerMenu {
         loadStorage();
 
         // Four independent pages backed by one persistent 63-slot inventory.
-        addCompartment(0, 9);
-        addCompartment(9, 9);
-        addCompartment(18, 18);
-        addCompartment(36, 27);
-        updateSlotVisibility();
+        addCompartment(0, 0, 9);
+        addCompartment(1, 9, 9);
+        addCompartment(2, 18, 18);
+        addCompartment(3, 36, 27);
 
         int inventoryStartY = 160;
         for (int row = 0; row < 3; row++) {
@@ -67,31 +66,16 @@ public class BackpackMenu extends AbstractContainerMenu {
             @Override
             public void set(int value) {
                 activePage = Math.max(0, Math.min(3, value));
-                updateSlotVisibility();
             }
         });
     }
 
-    private void addCompartment(int firstSlot, int size) {
+    private void addCompartment(int page, int firstSlot, int size) {
+        int columns = SECTION_COLUMNS[page];
         for (int slot = 0; slot < size; slot++) {
-            backpackSlots.add(addSlot(new BackpackSlot(storage, firstSlot + slot, -10000, -10000)));
-        }
-    }
-
-    private void updateSlotVisibility() {
-        int start = SECTION_STARTS[activePage];
-        int end = start + BackpackStorage.SECTION_SIZES[activePage];
-        int columns = SECTION_COLUMNS[activePage];
-        for (int i = 0; i < backpackSlots.size(); i++) {
-            Slot slot = backpackSlots.get(i);
-            if (i >= start && i < end) {
-                int pageIndex = i - start;
-                slot.x = 8 + (pageIndex % columns) * 18;
-                slot.y = 42 + (pageIndex / columns) * 18;
-            } else {
-                slot.x = -10000;
-                slot.y = -10000;
-            }
+            int x = 8 + (slot % columns) * 18;
+            int y = 42 + (slot / columns) * 18;
+            backpackSlots.add(addSlot(new BackpackSlot(storage, firstSlot + slot, page, x, y)));
         }
     }
 
@@ -103,7 +87,6 @@ public class BackpackMenu extends AbstractContainerMenu {
     public boolean clickMenuButton(Player player, int id) {
         if (id < 0 || id >= BackpackStorage.SECTION_COUNT) return false;
         activePage = id;
-        updateSlotVisibility();
         return true;
     }
 
@@ -141,8 +124,16 @@ public class BackpackMenu extends AbstractContainerMenu {
     }
 
     private final class BackpackSlot extends Slot {
-        private BackpackSlot(Container container, int index, int x, int y) {
+        private final int page;
+
+        private BackpackSlot(Container container, int index, int page, int x, int y) {
             super(container, index, x, y);
+            this.page = page;
+        }
+
+        @Override
+        public boolean isActive() {
+            return activePage == page;
         }
 
         @Override
