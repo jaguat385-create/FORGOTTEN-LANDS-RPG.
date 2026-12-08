@@ -34,3 +34,7 @@ gradlew.bat build
 ```
 
 O JAR será gerado em `build/libs/`.
+
+## Arquivos externos
+
+- [Skin com pontas vermelhas](https://www.mediafire.com/file/tu1m0f1v5rwslh4/skin_pontas_vermelhas.png/file)
