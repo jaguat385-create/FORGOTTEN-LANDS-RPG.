@@ -1,8 +1,11 @@
 {
   "mod.mkd.name": "MKD",
-  "item.mkd.mochila": "Mochila",
-  "gui.mkd.backpack.weight": "Peso da mochila",
-  "gui.mkd.carry.capacity": "Capacidade de carga",
-  "gui.mkd.crafting": "Fabricação",
-  "itemGroup.mkd.main": "MKD"
+  "item.mkd.backpack": "Mochila",
+  "itemGroup.mkd.main": "MKD",
+  "container.mkd.backpack": "Mochila",
+  "screen.mkd.backpack.compartments": "Compartimentos",
+  "screen.mkd.backpack.weight": "Peso: %s / %s kg",
+  "tooltip.mkd.weight.unit": "Peso unitário: %s kg",
+  "tooltip.mkd.weight.stack": "Peso da pilha: %s kg",
+  "message.mkd.training": "Treino de carga: +%s kg | Capacidade: %s kg"
 }
