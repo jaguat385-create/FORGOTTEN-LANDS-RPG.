@@ -22,7 +22,7 @@ public final class GameplayEvents {
     @SubscribeEvent
     public void onPlayerTick(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
-        if (player.level().isClientSide) return;
+        boolean clientSide = player.level().isClientSide;
 
         double capacity = getCapacity(player);
         double carried = totalPlayerWeight(player);
@@ -34,10 +34,12 @@ public final class GameplayEvents {
             double gain = carried * 0.02;
             capacity += gain;
             player.getPersistentData().putDouble(CAPACITY_KEY, capacity);
-            player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
-                    "message.mkd.training",
-                    String.format(java.util.Locale.ROOT, "%.2f", gain),
-                    String.format(java.util.Locale.ROOT, "%.2f", capacity)), true);
+            if (!clientSide) {
+                player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
+                        "message.mkd.training",
+                        String.format(java.util.Locale.ROOT, "%.2f", gain),
+                        String.format(java.util.Locale.ROOT, "%.2f", capacity)), true);
+            }
         }
         player.getPersistentData().putBoolean(CROUCH_KEY, crouching);
 
