@@ -9,7 +9,8 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class WeightRules {
     private static final double DEFAULT_ITEM_KG = 0.25;
-    private static final Map<String, Double> OVERRIDES = new ConcurrentHashMap<>();
+    private record WeightProfile(double baseKg, double multiplier) {}
+    private static final Map<String, WeightProfile> OVERRIDES = new ConcurrentHashMap<>();
 
     static {
         // Bags and containers
@@ -137,20 +138,56 @@ public final class WeightRules {
 
     private WeightRules() {}
 
-    public static void set(String itemId, double kilograms) {
-        if (itemId == null || itemId.isBlank() || !Double.isFinite(kilograms) || kilograms < 0) {
-            throw new IllegalArgumentException("Item ID and a non-negative finite weight are required");
+    /** Sets a real-world estimated base mass; the MKD multiplier is selected automatically. */
+    public static void set(String itemId, double baseKilograms) {
+        set(itemId, baseKilograms, multiplierFor(itemId));
+    }
+
+    /** Sets base mass and gameplay multiplier separately. */
+    public static void set(String itemId, double baseKilograms, double multiplier) {
+        if (itemId == null || itemId.isBlank()
+                || !Double.isFinite(baseKilograms) || baseKilograms < 0
+                || !Double.isFinite(multiplier) || multiplier < 1.0 || multiplier > 2.0) {
+            throw new IllegalArgumentException("Item ID, non-negative base mass and multiplier from 1.0 to 2.0 are required");
         }
-        OVERRIDES.put(normalize(itemId), kilograms);
+        OVERRIDES.put(normalize(itemId), new WeightProfile(baseKilograms, multiplier));
+    }
+
+    /** Exposes the estimated real-world mass before the MKD gameplay multiplier. */
+    public static double baseWeightKg(String itemId) {
+        String id = normalize(itemId);
+        WeightProfile profile = OVERRIDES.get(id);
+        return profile != null ? profile.baseKg() : estimatedBaseWeightKg(id);
+    }
+
+    /** Returns the applied MKD multiplier (x1.5 for ordinary items, x2 for heavy items). */
+    public static double multiplier(String itemId) {
+        WeightProfile profile = OVERRIDES.get(normalize(itemId));
+        return profile != null ? profile.multiplier() : multiplierFor(itemId);
+    }
+
+    private static double multiplierFor(String itemId) {
+        String path = normalize(itemId).substring(normalize(itemId).indexOf(':') + 1);
+        if (path.contains("ore") || path.contains("anvil")
+                || path.endsWith("_block") && contains(path, "iron", "gold", "copper", "diamond", "emerald", "netherite")
+                || contains(path, "minecart", "furnace", "beacon", "respawn_anchor", "lodestone", "obsidian")
+                || path.equals("hopper") || path.equals("bell") || path.equals("conduit")) {
+            return 2.0;
+        }
+        return 1.5;
     }
 
     public static double unitWeightKg(String itemId) {
         String id = normalize(itemId);
-        Double explicit = OVERRIDES.get(id);
-        if (explicit != null) return explicit;
-
         String path = id.substring(id.indexOf(':') + 1);
         if (path.equals("air") || path.endsWith("_air")) return 0.0;
+        WeightProfile explicit = OVERRIDES.get(id);
+        if (explicit != null) return explicit.baseKg() * explicit.multiplier();
+        return estimatedBaseWeightKg(id) * multiplierFor(id);
+    }
+
+    private static double estimatedBaseWeightKg(String id) {
+        String path = id.substring(id.indexOf(':') + 1);
 
         // Armor is estimated by material and piece.
         if (endsWith(path, "_helmet", "_chestplate", "_leggings", "_boots")) {
