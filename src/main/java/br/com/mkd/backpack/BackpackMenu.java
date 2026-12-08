@@ -30,17 +30,11 @@ public class BackpackMenu extends AbstractContainerMenu {
         this.backpackStack = getStackAt(inventory, backpackSlot);
         loadStorage();
 
-        // Four independent compartments, each containing 27 slots (9 x 3).
-        for (int section = 0; section < 4; section++) {
-            int sectionX = 8 + (section % 2) * 166;
-            int sectionY = 18 + (section / 2) * 58;
-            for (int row = 0; row < 3; row++) {
-                for (int column = 0; column < 9; column++) {
-                    int index = section * 27 + row * 9 + column;
-                    addSlot(new BackpackSlot(storage, index, sectionX + column * 18, sectionY + row * 18));
-                }
-            }
-        }
+        // Compartments: small 3x3, small 3x3, medium 6x3, large 9x3.
+        addCompartment(0, 3, 8, 18);
+        addCompartment(9, 3, 80, 18);
+        addCompartment(18, 6, 8, 76);
+        addCompartment(36, 9, 130, 18);
 
         int inventoryStartY = 160;
         for (int row = 0; row < 3; row++) {
@@ -51,6 +45,16 @@ public class BackpackMenu extends AbstractContainerMenu {
         }
         for (int column = 0; column < 9; column++) {
             addSlot(new Slot(inventory, column, 98 + column * 18, inventoryStartY + 58));
+        }
+    }
+
+    private void addCompartment(int firstSlot, int columns, int x, int y) {
+        for (int slot = 0; slot < BackpackStorage.SECTION_SIZES[
+                firstSlot == 0 ? 0 : firstSlot == 9 ? 1 : firstSlot == 18 ? 2 : 3]; slot++) {
+            int row = slot / columns;
+            int column = slot % columns;
+            addSlot(new BackpackSlot(storage, firstSlot + slot,
+                    x + column * 18, y + row * 18));
         }
     }
 
