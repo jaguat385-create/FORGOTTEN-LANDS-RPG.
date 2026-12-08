@@ -2,13 +2,13 @@ package br.com.mkd;
 
 import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
+import br.com.mkd.backpack.BackpackItems;
+import br.com.mkd.backpack.BackpackMenus;
+import br.com.mkd.weight.GameplayEvents;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
 
-/**
- * Entry point for MKD. Gameplay systems are kept in small, testable classes
- * and are connected to NeoForge events as the UI and item assets are added.
- */
 @Mod(MKD.MOD_ID)
 public final class MKD {
     public static final String MOD_ID = "mkd";
@@ -16,6 +16,9 @@ public final class MKD {
 
     public MKD(IEventBus modEventBus) {
         MKDCreativeTabs.CREATIVE_MODE_TABS.register(modEventBus);
-        LOGGER.info("MKD loading: backpack and carry-weight foundation");
+        BackpackItems.ITEMS.register(modEventBus);
+        BackpackMenus.MENUS.register(modEventBus);
+        NeoForge.EVENT_BUS.register(new GameplayEvents());
+        LOGGER.info("MKD loaded: backpack item, storage menu and carry-weight events registered");
     }
 }
