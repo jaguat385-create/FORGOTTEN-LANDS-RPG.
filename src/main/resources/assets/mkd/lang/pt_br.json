@@ -3,5 +3,6 @@
   "item.mkd.mochila": "Mochila",
   "gui.mkd.backpack.weight": "Peso da mochila",
   "gui.mkd.carry.capacity": "Capacidade de carga",
-  "gui.mkd.crafting": "Fabricação"
+  "gui.mkd.crafting": "Fabricação",
+  "itemGroup.mkd.main": "MKD"
 }
