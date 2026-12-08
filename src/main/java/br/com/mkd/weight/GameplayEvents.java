@@ -1,6 +1,7 @@
 package br.com.mkd.weight;
 
 import br.com.mkd.backpack.BackpackItems;
+import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -15,7 +16,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class GameplayEvents {
     private static final String CAPACITY_KEY = "mkdCarryCapacityKg";
     private static final String CROUCH_KEY = "mkdWasCrouching";
-    private static final ResourceLocation ENCUMBRANCE_ID = ResourceLocation.fromNamespaceAndPath("mkd", "encumbrance");
+    private static final ResourceLocation ENCUMBRANCE_ID =
+            ResourceLocation.fromNamespaceAndPath("mkd", "encumbrance");
 
     @SubscribeEvent
     public void onPlayerTick(PlayerTickEvent.Post event) {
@@ -24,18 +26,22 @@ public final class GameplayEvents {
 
         double capacity = getCapacity(player);
         double carried = totalPlayerWeight(player);
-        boolean crouching = player.isCrou crouching();
+        boolean crouching = player.isCrouching();
         boolean wasCrouching = player.getPersistentData().getBoolean(CROUCH_KEY);
 
+        // One training repetition per press/release of crouch.
         if (crouching && !wasCrouching && carried > 0.0) {
-            capacity += carried * 0.02;
+            double gain = carried * 0.02;
+            capacity += gain;
             player.getPersistentData().putDouble(CAPACITY_KEY, capacity);
             player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
-                    "message.mkd.training", String.format(java.util.Locale.ROOT, "%.2f", carried * 0.02),
+                    "message.mkd.training",
+                    String.format(java.util.Locale.ROOT, "%.2f", gain),
                     String.format(java.util.Locale.ROOT, "%.2f", capacity)), true);
         }
         player.getPersistentData().putBoolean(CROUCH_KEY, crouching);
 
+        // Carrying more mass progressively reduces movement speed.
         double multiplier = Math.max(0.0, Math.min(1.0, 1.0 - carried / (capacity * 2.0)));
         AttributeInstance movement = player.getAttribute(Attributes.MOVEMENT_SPEED);
         if (movement != null) {
@@ -53,8 +59,9 @@ public final class GameplayEvents {
         ItemStack incoming = event.getItem().getItem();
         double current = totalPlayerWeight(player);
         double capacity = getCapacity(player);
-        double added = stackWeight(incoming);
-        if (current >= capacity - 1.0e-6 || current + added > capacity + 1.0e-6) {
+        if (current >= capacity - 1.0e-6
+                || current + stackWeight(incoming, player) > capacity + 1.0e-6) {
+            // The item remains in the world; it is not destroyed or consumed.
             event.setCanceled(true);
         }
     }
@@ -69,32 +76,37 @@ public final class GameplayEvents {
 
     public static double totalPlayerWeight(Player player) {
         double total = 0.0;
-        for (ItemStack stack : player.getInventory().items) total += stackWeight(stack);
-        for (ItemStack stack : player.getInventory().armor) total += stackWeight(stack);
-        for (ItemStack stack : player.getInventory().offhand) total += stackWeight(stack);
+        for (ItemStack stack : player.getInventory().items) total += stackWeight(stack, player);
+        for (ItemStack stack : player.getInventory().armor) total += stackWeight(stack, player);
+        for (ItemStack stack : player.getInventory().offhand) total += stackWeight(stack, player);
         return total;
     }
 
-    public static double stackWeight(ItemStack stack) {
+    public static double stackWeight(ItemStack stack, Player player) {
         if (stack.isEmpty()) return 0.0;
         String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
         double weight = WeightRules.stackWeightKg(id, stack.getCount());
+
+        // Items stored inside the backpack count toward the player's carried mass.
         if (stack.is(BackpackItems.BACKPACK.get())) {
             var custom = stack.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
             if (custom != null) {
                 var root = custom.copyTag();
                 if (root.contains("BackpackInventory")) {
-                    var items = net.minecraft.world.ContainerHelper.loadAllItems(
-                            root.getCompound("BackpackInventory"), net.minecraft.core.NonNullList.withSize(
-                                    108, ItemStack.EMPTY), playerRegistry(stack));
-                    for (ItemStack stored : items) weight += stackWeight(stored);
+                    NonNullList<ItemStack> storedItems = NonNullList.withSize(108, ItemStack.EMPTY);
+                    net.minecraft.world.ContainerHelper.loadAllItems(
+                            root.getCompound("BackpackInventory"), storedItems,
+                            player.level().registryAccess());
+                    for (ItemStack stored : storedItems) {
+                        if (!stored.isEmpty()) {
+                            weight += WeightRules.stackWeightKg(
+                                    BuiltInRegistries.ITEM.getKey(stored.getItem()).toString(),
+                                    stored.getCount());
+                        }
+                    }
                 }
             }
         }
         return weight;
-    }
-
-    private static net.minecraft.core.HolderLookup.Provider playerRegistry(ItemStack stack) {
-        return net.minecraft.server.MinecraftServer.getServer().registryAccess();
     }
 }
