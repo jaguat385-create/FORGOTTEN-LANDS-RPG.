@@ -7,7 +7,6 @@
   "itemGroup.mkd.main": "MKD",
   "container.mkd.backpack": "Backpack",
   "screen.mkd.backpack.compartments": "Compartments",
-  "screen.mkd.backpack.weight": "Total weight: %s / %s kg",
   "screen.mkd.backpack.tab.small_1": "Small I",
   "screen.mkd.backpack.tab.small_2": "Small II",
   "screen.mkd.backpack.tab.medium": "Medium",
@@ -15,5 +14,7 @@
   "tooltip.mkd.weight.unit": "Unit weight: %s kg",
   "tooltip.mkd.weight.stack": "Stack weight: %s kg",
   "block.mkd.placed_backpack": "Placed Backpack",
-  "message.mkd.backpack.inventory_full": "Inventory full! The backpack cannot be picked up."
+  "message.mkd.backpack.inventory_full": "Inventory full! The backpack cannot be picked up.",
+  "message.mkd.backpack.no_items_or_inventory_full": "The backpack is empty or the inventory is full.",
+  "message.mkd.backpack.some_items_remaining": "Some items remain in the backpack because the inventory is full."
 }
