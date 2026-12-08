@@ -16,7 +16,10 @@ public final class MKDCreativeTabs {
             CREATIVE_MODE_TABS.register("main", () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.mkd.main"))
                     .icon(() -> new ItemStack(BackpackItems.BACKPACK.get()))
-                    .displayItems((parameters, output) -> output.accept(BackpackItems.BACKPACK.get()))
+                    .displayItems((parameters, output) -> {
+                        output.accept(BackpackItems.BACKPACK.get());
+                        output.accept(BackpackItems.MKD_LEATHER.get());
+                    })
                     .build());
 
     private MKDCreativeTabs() {}
