@@ -1,6 +1,5 @@
 package br.com.mkd.backpack;
 
-import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -13,12 +12,9 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.ContainerHelper;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.inventory.MenuType;
 
 public class BackpackMenu extends AbstractContainerMenu {
     private final Inventory playerInventory;
-    private final int backpackSlot;
     private final ItemStack backpackStack;
     private final SimpleContainer storage = new SimpleContainer(BackpackStorage.TOTAL_SLOTS);
 
@@ -29,7 +25,6 @@ public class BackpackMenu extends AbstractContainerMenu {
     public BackpackMenu(int containerId, Inventory inventory, int backpackSlot) {
         super(BackpackMenus.BACKPACK.get(), containerId);
         this.playerInventory = inventory;
-        this.backpackSlot = backpackSlot;
         this.backpackStack = getStackAt(inventory, backpackSlot);
         loadStorage();
 
@@ -70,7 +65,7 @@ public class BackpackMenu extends AbstractContainerMenu {
         CompoundTag root = custom.copyTag();
         if (root.contains("BackpackInventory")) {
             ContainerHelper.loadAllItems(root.getCompound("BackpackInventory"), storage.getItems(),
-                    playerInventory.player.registryAccess());
+                    playerInventory.player.level().registryAccess());
         }
     }
 
@@ -79,7 +74,7 @@ public class BackpackMenu extends AbstractContainerMenu {
         CustomData.update(DataComponents.CUSTOM_DATA, backpackStack, root -> {
             CompoundTag inventoryTag = new CompoundTag();
             ContainerHelper.saveAllItems(inventoryTag, storage.getItems(),
-                    playerInventory.player.registryAccess());
+                    playerInventory.player.level().registryAccess());
             root.put("BackpackInventory", inventoryTag);
         });
     }
