@@ -11,5 +11,8 @@ public final class BackpackItems {
     public static final DeferredItem<Item> BACKPACK = ITEMS.register("backpack",
             () -> new BackpackItem(new Item.Properties().stacksTo(1)));
 
+    public static final DeferredItem<Item> MKD_LEATHER = ITEMS.register("leather",
+            () -> new Item(new Item.Properties()));
+
     private BackpackItems() {}
 }
