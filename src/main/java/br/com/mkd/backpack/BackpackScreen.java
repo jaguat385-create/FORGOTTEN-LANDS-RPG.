@@ -24,9 +24,10 @@ public class BackpackScreen extends AbstractContainerScreen<BackpackMenu> {
         graphics.fill(left + 5, top + 14, left + imageWidth - 5, top + 132, 0xFF171512);
         graphics.fill(left + 5, top + 140, left + imageWidth - 5, top + imageHeight - 5, 0xFF171512);
 
-        // Subtle dividers identify the four 27-slot compartments.
-        graphics.fill(left + 168, top + 16, left + 170, top + 126, 0xFF75634B);
-        graphics.fill(left + 8, top + 70, left + imageWidth - 8, top + 72, 0xFF75634B);
+        // Borders visually separate the two small, medium and large compartments.
+        graphics.fill(left + 70, top + 16, left + 72, top + 70, 0xFF75634B);
+        graphics.fill(left + 124, top + 16, left + 126, top + 70, 0xFF75634B);
+        graphics.fill(left + 8, top + 72, left + 116, top + 74, 0xFF75634B);
     }
 
     @Override
@@ -35,7 +36,7 @@ public class BackpackScreen extends AbstractContainerScreen<BackpackMenu> {
         graphics.drawString(font, Component.translatable("screen.mkd.backpack.compartments"),
                 8, 135, 0xFFD6C3A2, false);
         graphics.drawString(font, Component.translatable("screen.mkd.backpack.weight",
-                String.format(java.util.Locale.ROOT, "%.2f", menu.getStorageWeightKg()), "20.00"),
+                String.format(java.util.Locale.ROOT, "%.2f", menu.getStorageWeightKg()), "50.00"),
                 190, 135, 0xFFF1E2C5, false);
         graphics.drawString(font, playerInventoryTitle, 98, inventoryLabelY, 0xFFF1E2C5, false);
     }
