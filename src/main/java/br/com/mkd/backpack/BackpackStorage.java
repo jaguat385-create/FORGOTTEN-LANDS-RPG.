@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Data model for four backpack compartments: 9 + 9 + 18 + 27 = 63 slots.
- * The 50 kg backpack limit is independent of the player's 35 kg starting capacity.
+ * Four independent backpack compartments: 9 + 9 + 18 + 27 = 63 slots.
+ * All four compartments share one 50 kg limit. Weight is only relevant here.
  */
 public final class BackpackStorage {
     public static final int SECTION_COUNT = 4;

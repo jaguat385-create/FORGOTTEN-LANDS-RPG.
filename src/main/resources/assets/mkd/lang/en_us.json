@@ -1,0 +1,17 @@
+{
+  "mod.mkd.name": "MKD",
+  "item.mkd.backpack": "Backpack",
+  "item.mkd.leather": "MKD Leather",
+  "itemGroup.mkd.main": "MKD",
+  "container.mkd.backpack": "Backpack",
+  "screen.mkd.backpack.compartments": "Compartments",
+  "screen.mkd.backpack.weight": "Total weight: %s / %s kg",
+  "screen.mkd.backpack.tab.small_1": "Small I",
+  "screen.mkd.backpack.tab.small_2": "Small II",
+  "screen.mkd.backpack.tab.medium": "Medium",
+  "screen.mkd.backpack.tab.large": "Large",
+  "tooltip.mkd.weight.unit": "Unit weight: %s kg",
+  "tooltip.mkd.weight.stack": "Stack weight: %s kg",
+  "block.mkd.placed_backpack": "Placed Backpack",
+  "message.mkd.backpack.inventory_full": "Inventory full! The backpack cannot be picked up."
+}

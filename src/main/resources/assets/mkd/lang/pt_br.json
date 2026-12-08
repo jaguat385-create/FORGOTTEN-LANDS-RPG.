@@ -5,11 +5,13 @@
   "itemGroup.mkd.main": "MKD",
   "container.mkd.backpack": "Mochila",
   "screen.mkd.backpack.compartments": "Compartimentos",
-  "screen.mkd.backpack.weight": "Peso: %s / %s kg",
+  "screen.mkd.backpack.weight": "Peso total: %s / %s kg",
+  "screen.mkd.backpack.tab.small_1": "Pequeno I",
+  "screen.mkd.backpack.tab.small_2": "Pequeno II",
+  "screen.mkd.backpack.tab.medium": "Médio",
+  "screen.mkd.backpack.tab.large": "Grande",
   "tooltip.mkd.weight.unit": "Peso unitário: %s kg",
   "tooltip.mkd.weight.stack": "Peso da pilha: %s kg",
-  "message.mkd.training": "Treino de carga: +%s kg | Capacidade: %s kg",
-  "gui.mkd.carry.label": "Carga: %s / %s kg",
   "block.mkd.placed_backpack": "Mochila no chão",
   "message.mkd.backpack.inventory_full": "Inventário cheio! Não é possível recolher a mochila."
 }
