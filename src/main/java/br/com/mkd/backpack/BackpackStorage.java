@@ -7,14 +7,13 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Four independent backpack compartments: 9 + 9 + 18 + 27 = 63 slots.
- * All four compartments share one 50 kg limit. Weight is only relevant here.
+ * Four backpack compartments: 18 + 18 + 18 + 27 = 81 slots.
+ * Storage capacity is limited by slots only; there is no weight limit.
  */
 public final class BackpackStorage {
     public static final int SECTION_COUNT = 4;
-    public static final int[] SECTION_SIZES = {9, 9, 18, 27};
-    public static final int TOTAL_SLOTS = 63;
-    public static final double MAX_WEIGHT_KG = 50.0;
+    public static final int[] SECTION_SIZES = {18, 18, 18, 27};
+    public static final int TOTAL_SLOTS = 81;
 
     public record Entry(String itemId, int count, double unitWeightKg) {
         public Entry {
@@ -40,14 +39,12 @@ public final class BackpackStorage {
         return slots.get(index(section, slot));
     }
 
-    /** Inserts a whole stack into an empty slot, or leaves storage unchanged. */
+    /** Inserts a whole stack into an empty slot. Backpack storage has no weight limit. */
     public boolean insert(int section, int slot, String itemId, int count) {
         int index = index(section, slot);
         if (slots.get(index) != null || count <= 0) return false;
         double unit = WeightRules.unitWeightKg(itemId);
-        Entry entry = new Entry(itemId, count, unit);
-        if (weightKg() + entry.weightKg() > MAX_WEIGHT_KG + 1.0e-9) return false;
-        slots.set(index, entry);
+        slots.set(index, new Entry(itemId, count, unit));
         return true;
     }
 

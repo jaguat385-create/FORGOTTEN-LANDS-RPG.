@@ -1,9 +1,6 @@
 package br.com.mkd.backpack;
 
-import br.com.mkd.weight.RecipeWeightCache;
-import br.com.mkd.weight.WeightRules;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.Container;
@@ -21,7 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BackpackMenu extends AbstractContainerMenu {
-    private static final int[] SECTION_STARTS = {0, 9, 18, 36};
+    private static final int[] SECTION_STARTS = {0, 18, 36, 54};
     private static final int[] SECTION_COLUMNS = {3, 3, 6, 9};
 
     private final Inventory playerInventory;
@@ -38,17 +35,15 @@ public class BackpackMenu extends AbstractContainerMenu {
         super(BackpackMenus.BACKPACK.get(), containerId);
         this.playerInventory = inventory;
         this.backpackStack = getStackAt(inventory, backpackSlot);
-        RecipeWeightCache.refresh(inventory.player.level().getRecipeManager(),
-                inventory.player.level().registryAccess());
         loadStorage();
 
-        // Four independent pages backed by one persistent 63-slot inventory.
-        addCompartment(0, 0, 9);
-        addCompartment(1, 9, 9);
-        addCompartment(2, 18, 18);
-        addCompartment(3, 36, 27);
+        // Four pages backed by one persistent 81-slot inventory.
+        addCompartment(0, 0, 18);
+        addCompartment(1, 18, 18);
+        addCompartment(2, 36, 18);
+        addCompartment(3, 54, 27);
 
-        int inventoryStartY = 160;
+        int inventoryStartY = 186;
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
                 addSlot(new Slot(inventory, column + row * 9 + 9,
@@ -116,13 +111,6 @@ public class BackpackMenu extends AbstractContainerMenu {
         });
     }
 
-    /** Sums all four pages, not just the currently visible page. */
-    public double getStorageWeightKg() {
-        return storage.getItems().stream().filter(stack -> !stack.isEmpty())
-                .mapToDouble(stack -> WeightRules.stackWeightKg(
-                        BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(), stack.getCount())).sum();
-    }
-
     private final class BackpackSlot extends Slot {
         private final int page;
 
@@ -138,16 +126,7 @@ public class BackpackMenu extends AbstractContainerMenu {
 
         @Override
         public boolean mayPlace(ItemStack incoming) {
-            if (incoming.isEmpty() || incoming.is(BackpackItems.BACKPACK.get())) return false;
-            ItemStack existing = storage.getItem(getSlotIndex());
-            double current = getStorageWeightKg();
-            if (!existing.isEmpty()) {
-                current -= WeightRules.stackWeightKg(
-                        BuiltInRegistries.ITEM.getKey(existing.getItem()).toString(), existing.getCount());
-            }
-            double proposed = existing.isEmpty() ? incoming.getCount() : existing.getCount() + incoming.getCount();
-            double unit = WeightRules.unitWeightKg(BuiltInRegistries.ITEM.getKey(incoming.getItem()).toString());
-            return current + proposed * unit <= BackpackStorage.MAX_WEIGHT_KG + 1.0e-6;
+            return !incoming.isEmpty() && !incoming.is(BackpackItems.BACKPACK.get());
         }
     }
 

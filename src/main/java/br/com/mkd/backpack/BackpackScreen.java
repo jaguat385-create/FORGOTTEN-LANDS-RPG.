@@ -14,8 +14,8 @@ public class BackpackScreen extends AbstractContainerScreen<BackpackMenu> {
     public BackpackScreen(BackpackMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
         this.imageWidth = 340;
-        this.imageHeight = 236;
-        this.inventoryLabelY = 148;
+        this.imageHeight = 266;
+        this.inventoryLabelY = 174;
         this.titleLabelX = 8;
         this.titleLabelY = 5;
     }
@@ -26,8 +26,8 @@ public class BackpackScreen extends AbstractContainerScreen<BackpackMenu> {
         int top = topPos;
         graphics.fill(left, top, left + imageWidth, top + imageHeight, 0xFF24201B);
         graphics.fill(left + 2, top + 2, left + imageWidth - 2, top + imageHeight - 2, 0xFF39332B);
-        graphics.fill(left + 5, top + 14, left + imageWidth - 5, top + 132, 0xFF171512);
-        graphics.fill(left + 5, top + 140, left + imageWidth - 5, top + imageHeight - 5, 0xFF171512);
+        graphics.fill(left + 5, top + 14, left + imageWidth - 5, top + 158, 0xFF171512);
+        graphics.fill(left + 5, top + 170, left + imageWidth - 5, top + imageHeight - 5, 0xFF171512);
 
         for (int page = 0; page < BackpackStorage.SECTION_COUNT; page++) {
             int x = TAB_X + page * (TAB_WIDTH + TAB_GAP);
@@ -41,7 +41,7 @@ public class BackpackScreen extends AbstractContainerScreen<BackpackMenu> {
         }
 
         int columns = new int[]{3, 3, 6, 9}[menu.getActivePage()];
-        int rows = menu.getActivePage() == 2 || menu.getActivePage() == 3 ? 3 : 3;
+        int rows = menu.getActivePage() < 2 ? 6 : 3;
         drawSlotGrid(graphics, left, top, 8, 42, columns, rows);
     }
 
@@ -69,10 +69,7 @@ public class BackpackScreen extends AbstractContainerScreen<BackpackMenu> {
                 "screen.mkd.backpack.tab.large"
         };
         graphics.drawString(font, Component.translatable(keys[menu.getActivePage()]),
-                8, 135, 0xFFD6C3A2, false);
-        graphics.drawString(font, Component.translatable("screen.mkd.backpack.weight",
-                String.format(java.util.Locale.ROOT, "%.2f", menu.getStorageWeightKg()), "50.00"),
-                190, 135, 0xFFF1E2C5, false);
+                8, 158, 0xFFD6C3A2, false);
         graphics.drawString(font, playerInventoryTitle, 98, inventoryLabelY, 0xFFF1E2C5, false);
     }
 
