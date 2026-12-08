@@ -75,6 +75,9 @@ public final class GameplayEvents {
     public static double getCapacity(Player player) {
         if (!player.getPersistentData().contains(CAPACITY_KEY)) {
             player.getPersistentData().putDouble(CAPACITY_KEY, CarryProgress.STARTING_CAPACITY_KG);
+        } else if (player.getPersistentData().getDouble(CAPACITY_KEY) <= 20.0 + 1.0e-6) {
+            // Migrate players whose old default capacity was 20 kg; trained players keep their progress.
+            player.getPersistentData().putDouble(CAPACITY_KEY, CarryProgress.STARTING_CAPACITY_KG);
         }
         return Math.max(CarryProgress.STARTING_CAPACITY_KG,
                 player.getPersistentData().getDouble(CAPACITY_KEY));
