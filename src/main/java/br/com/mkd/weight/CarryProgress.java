@@ -4,12 +4,12 @@ package br.com.mkd.weight;
  * Per-player strength progression model.
  *
  * A successful crouch/strength repetition adds 2% of the currently carried
- * mass to the player's carry capacity. The backpack's own 20 kg limit is
+ * mass to the player's carry capacity. The backpack's own 50 kg limit is
  * deliberately independent from this trained player capacity.
  */
 public final class CarryProgress {
-    public static final double STARTING_CAPACITY_KG = 20.0;
-    public static final double BACKPACK_LIMIT_KG = 20.0;
+    public static final double STARTING_CAPACITY_KG = 35.0;
+    public static final double BACKPACK_LIMIT_KG = 50.0;
     private double capacityKg = STARTING_CAPACITY_KG;
 
     public double capacityKg() {
