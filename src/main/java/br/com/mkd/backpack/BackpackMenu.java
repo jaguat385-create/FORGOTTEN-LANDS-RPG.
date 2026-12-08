@@ -74,7 +74,7 @@ public class BackpackMenu extends AbstractContainerMenu {
 
     private void addCompartment(int firstSlot, int size) {
         for (int slot = 0; slot < size; slot++) {
-            backpackSlots.add(new BackpackSlot(storage, firstSlot + slot, -10000, -10000));
+            backpackSlots.add(addSlot(new BackpackSlot(storage, firstSlot + slot, -10000, -10000)));
         }
     }
 
