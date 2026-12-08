@@ -6,7 +6,6 @@ import br.com.mkd.backpack.BackpackItems;
 import br.com.mkd.backpack.BackpackBlocks;
 import br.com.mkd.backpack.BackpackDropEvents;
 import br.com.mkd.backpack.BackpackMenus;
-import br.com.mkd.weight.WeightTooltipEvents;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
@@ -23,7 +22,6 @@ public final class MKD {
         BackpackBlocks.BLOCK_ENTITIES.register(modEventBus);
         BackpackMenus.MENUS.register(modEventBus);
         NeoForge.EVENT_BUS.register(new BackpackDropEvents());
-        NeoForge.EVENT_BUS.register(new WeightTooltipEvents());
-        LOGGER.info("MKD loaded: backpack item, storage menu and backpack-only weight display registered");
+        LOGGER.info("MKD loaded: backpack item and four-compartment storage registered");
     }
 }
