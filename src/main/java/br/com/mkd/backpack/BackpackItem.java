@@ -14,7 +14,7 @@ import net.minecraft.world.level.Level;
 public class BackpackItem extends ArmorItem {
     public BackpackItem(Properties properties) {
         // Chest armor slot lets the player equip the backpack by placing it in the chest slot.
-        super(ArmorMaterials.LEATHER, ArmorItem.Type.CHEST, properties);
+        super(ArmorMaterials.LEATHER, ArmorItem.Type.CHESTPLATE, properties);
     }
 
     @Override
