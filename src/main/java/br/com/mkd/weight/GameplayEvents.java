@@ -24,6 +24,9 @@ public final class GameplayEvents {
     public void onPlayerTick(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
         boolean clientSide = player.level().isClientSide;
+        if (!clientSide) {
+            RecipeWeightCache.refresh(player.level().getRecipeManager(), player.level().registryAccess());
+        }
 
         double capacity = getCapacity(player);
         double carried = totalPlayerWeight(player);
