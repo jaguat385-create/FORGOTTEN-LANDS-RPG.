@@ -93,7 +93,7 @@ public class BackpackMenu extends AbstractContainerMenu {
 
         @Override
         public boolean mayPlace(ItemStack incoming) {
-            if (incoming.isEmpty()) return false;
+            if (incoming.isEmpty() || incoming.is(BackpackItems.BACKPACK.get())) return false;
             ItemStack existing = storage.getItem(getSlotIndex());
             double current = getStorageWeightKg();
             if (!existing.isEmpty()) {
