@@ -181,6 +181,8 @@ public final class WeightRules {
         String id = normalize(itemId);
         String path = id.substring(id.indexOf(':') + 1);
         if (path.equals("air") || path.endsWith("_air")) return 0.0;
+        double recipeWeight = RecipeWeightCache.get(id);
+        if (Double.isFinite(recipeWeight)) return recipeWeight;
         WeightProfile explicit = OVERRIDES.get(id);
         if (explicit != null) return explicit.baseKg() * explicit.multiplier();
         return estimatedBaseWeightKg(id) * multiplierFor(id);
