@@ -12,6 +12,8 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.ContainerHelper;
+import br.com.mkd.weight.WeightRules;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 public class BackpackMenu extends AbstractContainerMenu {
     private final Inventory playerInventory;
@@ -35,12 +37,11 @@ public class BackpackMenu extends AbstractContainerMenu {
             for (int row = 0; row < 3; row++) {
                 for (int column = 0; column < 9; column++) {
                     int index = section * 27 + row * 9 + column;
-                    addSlot(new Slot(storage, index, sectionX + column * 18, sectionY + row * 18));
+                    addSlot(new BackpackSlot(storage, index, sectionX + column * 18, sectionY + row * 18));
                 }
             }
         }
 
-        // Player inventory and hotbar.
         int inventoryStartY = 160;
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
@@ -81,9 +82,28 @@ public class BackpackMenu extends AbstractContainerMenu {
 
     public double getStorageWeightKg() {
         return storage.getItems().stream().filter(stack -> !stack.isEmpty())
-                .mapToDouble(stack -> br.com.mkd.weight.WeightRules.stackWeightKg(
-                        net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(),
-                        stack.getCount())).sum();
+                .mapToDouble(stack -> WeightRules.stackWeightKg(
+                        BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(), stack.getCount())).sum();
+    }
+
+    private final class BackpackSlot extends Slot {
+        private BackpackSlot(Container container, int index, int x, int y) {
+            super(container, index, x, y);
+        }
+
+        @Override
+        public boolean mayPlace(ItemStack incoming) {
+            if (incoming.isEmpty()) return false;
+            ItemStack existing = storage.getItem(getSlotIndex());
+            double current = getStorageWeightKg();
+            if (!existing.isEmpty()) {
+                current -= WeightRules.stackWeightKg(
+                        BuiltInRegistries.ITEM.getKey(existing.getItem()).toString(), existing.getCount());
+            }
+            double proposed = existing.isEmpty() ? incoming.getCount() : existing.getCount() + incoming.getCount();
+            double unit = WeightRules.unitWeightKg(BuiltInRegistries.ITEM.getKey(incoming.getItem()).toString());
+            return current + proposed * unit <= BackpackStorage.MAX_WEIGHT_KG + 1.0e-6;
+        }
     }
 
     @Override
