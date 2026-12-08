@@ -15,6 +15,7 @@ public final class MKD {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public MKD(IEventBus modEventBus) {
+        MKDCreativeTabs.CREATIVE_MODE_TABS.register(modEventBus);
         LOGGER.info("MKD loading: backpack and carry-weight foundation");
     }
 }
