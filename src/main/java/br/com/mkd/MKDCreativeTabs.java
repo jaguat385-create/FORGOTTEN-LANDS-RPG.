@@ -19,6 +19,8 @@ public final class MKDCreativeTabs {
                     .displayItems((parameters, output) -> {
                         output.accept(BackpackItems.BACKPACK.get());
                         output.accept(BackpackItems.MKD_LEATHER.get());
+                        output.accept(BackpackItems.COPPER_COIN.get());
+                        output.accept(BackpackItems.SILVER_COIN.get());
                     })
                     .build());
 

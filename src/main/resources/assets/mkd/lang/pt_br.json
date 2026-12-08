@@ -2,6 +2,8 @@
   "mod.mkd.name": "MKD",
   "item.mkd.backpack": "Mochila",
   "item.mkd.leather": "Couro de Búfalo Gigante",
+  "item.mkd.copper_coin": "Moeda de Cobre",
+  "item.mkd.silver_coin": "Moeda de Prata",
   "itemGroup.mkd.main": "MKD",
   "container.mkd.backpack": "Mochila",
   "screen.mkd.backpack.compartments": "Compartimentos",

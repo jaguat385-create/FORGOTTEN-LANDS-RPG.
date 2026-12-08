@@ -14,5 +14,11 @@ public final class BackpackItems {
     public static final DeferredItem<Item> MKD_LEATHER = ITEMS.register("leather",
             () -> new Item(new Item.Properties()));
 
+    public static final DeferredItem<Item> COPPER_COIN = ITEMS.register("copper_coin",
+            () -> new Item(new Item.Properties()));
+
+    public static final DeferredItem<Item> SILVER_COIN = ITEMS.register("silver_coin",
+            () -> new Item(new Item.Properties()));
+
     private BackpackItems() {}
 }

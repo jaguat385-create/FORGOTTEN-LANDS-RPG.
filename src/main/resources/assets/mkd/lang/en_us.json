@@ -2,6 +2,8 @@
   "mod.mkd.name": "MKD",
   "item.mkd.backpack": "Backpack",
   "item.mkd.leather": "Giant Buffalo Hide",
+  "item.mkd.copper_coin": "Copper Coin",
+  "item.mkd.silver_coin": "Silver Coin",
   "itemGroup.mkd.main": "MKD",
   "container.mkd.backpack": "Backpack",
   "screen.mkd.backpack.compartments": "Compartments",
