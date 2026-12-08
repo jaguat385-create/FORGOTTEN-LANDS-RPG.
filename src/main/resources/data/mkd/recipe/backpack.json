@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LNL",
+    "WFW",
+    "MMM"
+  ],
+  "key": {
+    "L": { "item": "minecraft:leather" },
+    "N": { "item": "minecraft:iron_nugget" },
+    "W": { "item": "minecraft:red_wool" },
+    "F": { "item": "minecraft:iron_ingot" },
+    "M": { "item": "mkd:leather" }
+  },
+  "result": {
+    "id": "mkd:backpack",
+    "count": 1
+  }
+}
