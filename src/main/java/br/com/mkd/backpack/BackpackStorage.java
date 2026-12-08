@@ -7,14 +7,14 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Data model for four chest-sized backpack sections (4 x 27 = 108 slots).
- * The 20 kg backpack limit is enforced independently of player strength.
+ * Data model for four backpack compartments: 9 + 9 + 18 + 27 = 63 slots.
+ * The 50 kg backpack limit is independent of the player's 35 kg starting capacity.
  */
 public final class BackpackStorage {
     public static final int SECTION_COUNT = 4;
-    public static final int SLOTS_PER_SECTION = 27;
-    public static final int TOTAL_SLOTS = SECTION_COUNT * SLOTS_PER_SECTION;
-    public static final double MAX_WEIGHT_KG = 20.0;
+    public static final int[] SECTION_SIZES = {9, 9, 18, 27};
+    public static final int TOTAL_SLOTS = 63;
+    public static final double MAX_WEIGHT_KG = 50.0;
 
     public record Entry(String itemId, int count, double unitWeightKg) {
         public Entry {
@@ -63,9 +63,11 @@ public final class BackpackStorage {
     }
 
     private static int index(int section, int slot) {
-        if (section < 0 || section >= SECTION_COUNT || slot < 0 || slot >= SLOTS_PER_SECTION) {
-            throw new IndexOutOfBoundsException("Section must be 0-3 and slot must be 0-26");
+        if (section < 0 || section >= SECTION_COUNT || slot < 0 || slot >= SECTION_SIZES[section]) {
+            throw new IndexOutOfBoundsException("Invalid backpack compartment or slot");
         }
-        return section * SLOTS_PER_SECTION + slot;
+        int offset = 0;
+        for (int i = 0; i < section; i++) offset += SECTION_SIZES[i];
+        return offset + slot;
     }
 }
