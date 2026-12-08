@@ -14,6 +14,7 @@ public final class WeightRules {
 
     static {
         // Lightweight materials and food
+        set("mkd:backpack", 1.50);
         set("minecraft:feather", 0.01);
         set("minecraft:string", 0.02);
         set("minecraft:stick", 0.05);
