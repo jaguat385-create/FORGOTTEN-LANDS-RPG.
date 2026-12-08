@@ -10,7 +10,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.event.entity.player.EntityItemPickupEvent;
+import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
+import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 public final class GameplayEvents {
@@ -50,21 +51,21 @@ public final class GameplayEvents {
             movement.removeModifier(ENCUMBRANCE_ID);
             if (multiplier < 0.9999) {
                 movement.addTransientModifier(new AttributeModifier(ENCUMBRANCE_ID,
-                        multiplier - 1.0, AttributeModifier.Operation.MULTIPLY_TOTAL));
+                        multiplier - 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
             }
         }
     }
 
     @SubscribeEvent
-    public void onItemPickup(EntityItemPickupEvent event) {
-        Player player = event.getEntity();
-        ItemStack incoming = event.getItem().getItem();
+    public void onItemPickup(ItemEntityPickupEvent.Pre event) {
+        Player player = event.getPlayer();
+        ItemStack incoming = event.getItemEntity().getItem();
         double current = totalPlayerWeight(player);
         double capacity = getCapacity(player);
         if (current >= capacity - 1.0e-6
                 || current + stackWeight(incoming, player) > capacity + 1.0e-6) {
             // The item remains in the world; it is not destroyed or consumed.
-            event.setCanceled(true);
+            event.setCanPickup(TriState.FALSE);
         }
     }
 
