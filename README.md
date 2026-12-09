@@ -1,4 +1,4 @@
-# MKD — Forgotten Lands RPG
+# FORGOTTEN-LANDS-RPG.
 
 Projeto base do mod **MKD** para Minecraft **1.21.1 + NeoForge 21.1.x**, Java 21.
 
@@ -35,6 +35,3 @@ gradlew.bat build
 
 O JAR será gerado em `build/libs/`.
 
-## Arquivos externos
-
-- [Skin com pontas vermelhas](https://www.mediafire.com/file/tu1m0f1v5rwslh4/skin_pontas_vermelhas.png/file)
